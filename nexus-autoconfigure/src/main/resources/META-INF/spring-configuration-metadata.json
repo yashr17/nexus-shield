@@ -1,0 +1,100 @@
+{
+  "groups": [
+    {
+      "name": "nexus.shield",
+      "type": "com.nexus.shield.core.config.ShieldProperties",
+      "sourceType": "com.nexus.shield.core.config.ShieldProperties"
+    },
+    {
+      "name": "nexus.shield.debug",
+      "type": "com.nexus.shield.core.config.ShieldDebugProperties",
+      "sourceType": "com.nexus.shield.core.config.ShieldDebugProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "nexus.shield.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether the nexus-shield filter chain is active. Set to false to disable all payload encryption globally; every request passes through unmodified and emits a SHIELD_DISABLED audit event.",
+      "sourceType": "com.nexus.shield.core.config.ShieldProperties",
+      "defaultValue": true
+    },
+    {
+      "name": "nexus.shield.default-mode",
+      "type": "java.lang.String",
+      "description": "Default shielding mode applied to endpoints that have no matching pattern or explicit annotation. 'opt-in' (default) requires @Shielded for encryption; 'opt-out' shields all endpoints unless @Unshielded is present.",
+      "sourceType": "com.nexus.shield.core.config.ShieldProperties",
+      "defaultValue": "opt-in"
+    },
+    {
+      "name": "nexus.shield.signing-enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether HMAC-SHA256 request signature verification is enforced. When true, shielded requests must include a valid X-Shield-Sig header; missing or invalid signatures produce 400 INVALID_SIGNATURE.",
+      "sourceType": "com.nexus.shield.core.config.ShieldProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "nexus.shield.shielded-patterns",
+      "type": "java.util.List<java.lang.String>",
+      "description": "Ant-style path patterns that are always shielded regardless of annotations or default-mode. Evaluated before annotations. Example: /api/payments/**",
+      "sourceType": "com.nexus.shield.core.config.ShieldProperties",
+      "defaultValue": []
+    },
+    {
+      "name": "nexus.shield.unshielded-patterns",
+      "type": "java.util.List<java.lang.String>",
+      "description": "Ant-style path patterns that are always bypassed (never shielded). Evaluated before shielded-patterns and annotations. The /nexus-shield/jwk JWK endpoint should always be included if using opt-out mode.",
+      "sourceType": "com.nexus.shield.core.config.ShieldProperties",
+      "defaultValue": ["/actuator/**"]
+    },
+    {
+      "name": "nexus.shield.allowed-algorithms",
+      "type": "java.util.List<java.lang.String>",
+      "description": "Algorithm suite identifiers this server accepts. Requests using an identifier not in this list receive 400 ALGORITHM_NOT_PERMITTED. Requests using a completely unknown identifier receive 400 UNSUPPORTED_ALGORITHM.",
+      "sourceType": "com.nexus.shield.core.config.ShieldProperties",
+      "defaultValue": ["NS-1"]
+    },
+    {
+      "name": "nexus.shield.debug.log-plaintext",
+      "type": "java.lang.Boolean",
+      "description": "When true, logs decrypted request bodies and pre-encryption response bodies at TRACE level. Encryption is still applied on the wire. Automatically suppressed (with an ERROR log) when the active profile is 'prod' or 'production'.",
+      "sourceType": "com.nexus.shield.core.config.ShieldDebugProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "nexus.shield.debug.actuator-bypass-enabled",
+      "type": "java.lang.Boolean",
+      "description": "When true, enables POST /actuator/nexus-shield-bypass for adding runtime TTL-based bypass entries. Each bypass emits a BYPASS_ACTIVE audit event. Automatically suppressed when the active profile is 'prod' or 'production'.",
+      "sourceType": "com.nexus.shield.core.config.ShieldDebugProperties",
+      "defaultValue": false
+    }
+  ],
+  "hints": [
+    {
+      "name": "nexus.shield.default-mode",
+      "values": [
+        {
+          "value": "opt-in",
+          "description": "Only endpoints annotated with @Shielded or matching a shielded-pattern are encrypted. Safe for brownfield adoption."
+        },
+        {
+          "value": "opt-out",
+          "description": "All endpoints are shielded unless annotated with @Unshielded or matching an unshielded-pattern. Recommended for greenfield services."
+        }
+      ]
+    },
+    {
+      "name": "nexus.shield.allowed-algorithms",
+      "values": [
+        {
+          "value": "NS-1",
+          "description": "RSA-OAEP-SHA256 (2048-bit) + AES-256-GCM + HKDF-SHA256. Active algorithm suite for v1."
+        },
+        {
+          "value": "NS-2",
+          "description": "ECDH-P256 + AES-256-GCM + HKDF-SHA256. Reserved for v2; not yet implemented."
+        }
+      ]
+    }
+  ]
+}

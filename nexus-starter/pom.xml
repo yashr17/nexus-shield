@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Parent -->
+    <parent>
+        <groupId>com.nexus</groupId>
+        <artifactId>nexus-shield-parent</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <!-- Module Information -->
+    <artifactId>nexus-starter</artifactId>
+    <packaging>pom</packaging>
+
+    <name>nexus-starter</name>
+    <description>
+        Spring Boot starter for nexus-shield.
+        Add this single dependency to enable application-layer payload
+        encryption in any Spring Boot application.
+        Contains no Java code — purely a dependency aggregator.
+    </description>
+
+    <dependencies>
+ 
+        <!-- The autoconfigure module — this triggers all @AutoConfiguration -->
+        <dependency>
+            <groupId>com.nexus</groupId>
+            <artifactId>nexus-autoconfigure</artifactId>
+        </dependency>
+ 
+        <!-- Spring Boot web starter — the web layer nexus-shield integrates with.
+             Listed explicitly here (not just transitively) so the dependency
+             is visible and intentional from the consumer's perspective. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+ 
+    </dependencies>
+
+</project>

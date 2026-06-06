@@ -1,0 +1,7 @@
+server:
+  port: 8080
+
+nexus:
+  shield:
+    enabled: true
+    default-mode: opt-in

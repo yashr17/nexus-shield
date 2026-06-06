@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Parent -->
+    <parent>
+        <groupId>com.nexus</groupId>
+        <artifactId>nexus-shield-parent</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <!-- Module Information -->
+    <artifactId>nexus-shield-core</artifactId>
+    <packaging>jar</packaging>
+
+    <name>nexus-shield-core</name>
+    <description>
+        Spring Boot integration layer for nexus-shield.
+        Contains the Servlet filter chain, request/response wrappers,
+        annotations, and ShieldContext. Depends on nexus-crypto for
+        cryptographic operations.
+    </description>
+
+    <dependencies>
+
+        <!-- Layer 0 — interfaces and constants -->
+        <dependency>
+            <groupId>com.nexus</groupId>
+            <artifactId>nexus-common</artifactId>
+        </dependency>
+
+        <!-- Layer 1 — crypto engine -->
+        <dependency>
+            <groupId>com.nexus</groupId>
+            <artifactId>nexus-crypto</artifactId>
+        </dependency>
+
+        <!-- Jakarta Servlet - for Request/Response wrappers -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Spring Web — for HttpServletRequest/Response, Filter, etc. -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-web</artifactId>
+        </dependency>
+
+        <!-- Spring WebMVC — for HandlerMapping inspection in ShieldedEndpointInspector -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-webmvc</artifactId>
+        </dependency>
+
+        <!-- AOP for @Sensitive field-level encryption aspect — optional -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Jackson for @Sensitive serializer/deserializer hooks — provided,
+             almost certainly already on any Spring Boot web app's classpath -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+
+        <!-- SLF4J for filter logging -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+
+
+        <!-- Test dependencies -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.awaitility</groupId>
+            <artifactId>awaitility</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+</project>

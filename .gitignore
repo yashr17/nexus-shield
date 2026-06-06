@@ -10,8 +10,31 @@ buildNumber.properties
 # https://maven.apache.org/wrapper/#usage-without-binary-jar
 .mvn/wrapper/maven-wrapper.jar
 
+# VS Code settings
+.vscode/
+
 # Eclipse m2e generated files
 # Eclipse Core
 .project
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
+
+# IntelliJ
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Private / internal docs
+# docs/private/
+
+# Logs
+*.log
+
+# Local env / secrets
+.env
+*.pem
+*.p12
+*.jks

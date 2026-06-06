@@ -1,0 +1,6 @@
+com.nexus.shield.autoconfigure.ShieldCryptoAutoConfiguration
+com.nexus.shield.autoconfigure.ShieldAuditAutoConfiguration
+com.nexus.shield.autoconfigure.ShieldFilterAutoConfiguration
+com.nexus.shield.autoconfigure.ShieldWebAutoConfiguration
+com.nexus.shield.autoconfigure.ShieldActuatorAutoConfiguration
+com.nexus.shield.autoconfigure.ShieldMetricsAutoConfiguration

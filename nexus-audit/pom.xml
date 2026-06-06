@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Parent -->
+    <parent>
+        <groupId>com.nexus</groupId>
+        <artifactId>nexus-shield-parent</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+ 
+    <!-- Module Information -->
+    <artifactId>nexus-audit</artifactId>
+    <packaging>jar</packaging>
+ 
+    <name>nexus-audit</name>
+    <description>
+        Audit event model and sink implementations for nexus-shield.
+        Immutable AuditEvent record, pluggable AuditSink SPI,
+        SLF4J and JDBC sinks included. Independent of the crypto engine.
+    </description>
+
+    <dependencies>
+        <!-- Layer 0 — AuditSink interface and AuditEvent DTO -->
+        <dependency>
+            <groupId>com.nexus</groupId>
+            <artifactId>nexus-common</artifactId>
+        </dependency>
+ 
+        <!-- SLF4J for Slf4jAuditSink — logging API only, no impl -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+ 
+        <!-- JDBC support for JdbcAuditSink (optional) -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-jdbc</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Test dependencies -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.awaitility</groupId>
+            <artifactId>awaitility</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- In-memory DB for JDBC sink tests -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>
